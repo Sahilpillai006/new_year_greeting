@@ -1,62 +1,71 @@
 # 🎆 Happy New Year 2027
 
-An interactive New Year greeting experience featuring animated fireworks, multilingual wishes and personalised greetings.
+An interactive New Year greeting website built with HTML, CSS and JavaScript. Enter your name and watch it become part of a personalised fireworks celebration.
+
+🌐 **[Experience the Live Website](https://happy-new-year-2027-1f022.web.app/)**
 
 ## ✨ Features
 
-- 🎇 Animated fireworks display
-- 🌍 New Year wishes in multiple languages
-- 👤 Personalised greetings using visitor names
-- 🌃 Animated night cityscape with water reflections
-- ☁️ Firebase Firestore integration
-- 📊 Visitor name and timestamp tracking
-- 📱 Responsive design for desktop and mobile
+- 🎇 Animated fireworks using HTML Canvas.
+- 🌍 New Year wishes in 12 languages.
+- 👤 Personalised greetings using visitor names.
+- 🌃 Animated night cityscape.
+- 🌊 Water reflection effects.
+- ☁️ Firebase Firestore integration.
+- 📊 Automatic visitor name and timestamp recording.
+- 📱 Responsive layout for desktop and mobile.
 
-## 🛠️ Technologies Used
+## 🛠️ Built With
 
 - HTML5
 - CSS3
-- JavaScript
+- JavaScript (ES Modules)
 - HTML Canvas API
 - Firebase Hosting
 - Cloud Firestore
 
-## 🌐 Live Website
-
-[Happy New Year 2027](https://happy-new-year-2027-1f022.web.app/)
-
 ## 📂 Project Structure
 
 ```text
-Happy-New-Year-2027/
+new_year_greeting/
 │
-├── index.html
-├── original.html
-├── firebase.json
+├── newyear_site/
+│   ├── public/
+│   │   └── index.html
+│   ├── firebase.json
+│   └── .firebaserc
+│
+├── Happy_New_Year_2027_Firebase.html
+│
 └── README.md
 ```
 
-## 🗄️ Database
+## 🗄️ Visitor Database
 
-Firebase Firestore stores visitor submissions.
+The Firebase-integrated version records visitor submissions in Cloud Firestore.
 
-Each submission contains:
+**Collection:** `new_year_visitors`
 
-- Visitor name
-- Submission timestamp
+Each document stores:
 
-Collection: `new_year_visitors`
+- `name`: Visitor's submitted name.
+- `createdAt`: Server-generated submission timestamp.
 
-## 🚀 Deployment
+Firestore security rules restrict public access to visitor records.
 
-The website is hosted using Firebase Hosting.
+## 🚀 Hosting
+
+Hosted using Firebase Hosting.
+
+**Live URL:**  
+https://happy-new-year-2027-1f022.web.app/
 
 ## 👨‍💻 Author
 
-**Sahil**
+**Sahil Pillai**
 
-Made with JavaScript, creativity and a little New Year magic.
+A small New Year project built to share personalised wishes with friends and family.
 
 ---
 
-🎆 Wishing everyone a Happy New Year 2027! 🎆
+🎆 **Happy New Year 2027!**
