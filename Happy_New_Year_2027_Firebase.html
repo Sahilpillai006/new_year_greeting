@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="A New Year greeting you personalise: type your name, watch wishes in many languages turn into fireworks over a city, and end on Happy New Year with your name.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#05050f;color:#ffeccd;font:16px system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#ask,#again{position:fixed;z-index:1}
+#ask{inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:20px;text-align:center}
+input,button{font:inherit;border-radius:8px;border:1px solid #ffbe50;padding:11px 16px}
+input{background:#12101f;color:#fff;text-align:center;width:min(280px,80vw)}
+button{background:#ffbe50;color:#1a1005;font-weight:700;cursor:pointer}
+#again{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c"></canvas>
+<form id="ask"><h1>A New Year wish for you</h1><label for="n">What’s your name?</label>
+<input id="n" maxlength="30" required autocomplete="off"><button>Start the show</button></form>
+<button id="again" hidden>New name</button>
+<script type="module">
+const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),R=(a=1,b=0)=>b+Math.random()*(a-b);
+const fx=document.createElement('canvas'),f=fx.getContext('2d'),city=document.createElement('canvas');
+const WISH=['Happy New Year','नया साल मुबारक','പുതുവത്സരാശംസകൾ','Feliz Año Nuevo','Bonne année','புத்தாண்டு வாழ்த்துகள்','明けましておめでとう','新年快乐','Frohes neues Jahr','С Новым годом','Buon anno','નવા વર્ષની શુભેચ્છાઓ'];
+const AT=[.8,1.6,2.2,2.7,3.1,3.45,3.75,4,4.2],HUE=['#ffbe50','#ff4658','#e6ebff','#ff5aa0','#64f0a0','#5aaaff'];
+let W,H,WL,S,name='',t=-1,last=0,next=0,sparks=[],wall=[],targets=[];
+function resize(){W=cv.width=fx.width=city.width=innerWidth;H=cv.height=innerHeight;fx.height=H;city.height=H;WL=H*.8;S=Math.min(W,H)/720;
+const c=city.getContext('2d');
+for(const[tall,body]of[[.2,'#3a284c'],[.14,'#1e1b3a'],[.08,'#0e0e20']])for(let x=-5;x<W;){const w=R(48,20)*Math.max(S,.6),h=R(tall,tall*.4)*H,top=WL-h;
+c.fillStyle=body;c.fillRect(x,top,w,h);if(R()<.4){c.fillStyle=HUE[R(6)|0];c.fillRect(x+w/4,top,w/2,2)}
+for(let i=x+4;i<x+w-4;i+=6)for(let j=top+6;j<WL-4;j+=7)if(R()<.45){c.fillStyle=['#ffd682','#fff4d2','#8cd7ff','#ffa05a'][R(4)|0];c.fillRect(i,j,3,3)}x+=w+2}
+wall=Array.from({length:130},(_,i)=>{const a=i*2.39996,r=Math.sqrt((i+.5)/130);return[Math.cos(a)*r*W*.46,Math.sin(a)*r*H*.28,WISH[i%WISH.length]]});
+if(name)makeTargets()}
+function font(c,size){c.font=`bold ${size}px system-ui, sans-serif`;c.textAlign='center';c.textBaseline='middle'}
+function makeTargets(){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');
+[['Happy New Year',H*.17,.11],[name,H*.34,.15],['2027',H*.5,.1]].forEach(([s,y,k])=>{let size=Math.min(H*k,W*k);font(c,size);const w=c.measureText(s).width;if(w>W*.9)font(c,size*W*.9/w);c.fillText(s,W/2,y)});
+const d=c.getImageData(0,0,W,H).data,step=Math.max(3,Math.round(5*S));targets=[];
+for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128)targets.push([x,y,R(W),R(WL*.7)])}
+function burst(x,y,colour,speed,heart){for(let i=0;i<220;i++){const a=R(6.283),r=Math.sqrt(1-R(2,0)**2/4);let vx=Math.cos(a)*r,vy=Math.sin(a)*r;
+if(heart){const q=i/220*6.283;vx=Math.sin(q)**3;vy=-(13*Math.cos(q)-5*Math.cos(2*q)-2*Math.cos(3*q)-Math.cos(4*q))/16}
+const v=speed*S*R(1.1,.85);sparks.push({x,y,vx:vx*v,vy:vy*v,age:0,life:R(2.6,1.4),colour})}}
+function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;requestAnimationFrame(frame);
+g.globalAlpha=1;g.fillStyle='#05050f';g.fillRect(0,0,W,H);
+f.globalCompositeOperation='destination-out';f.fillStyle=`rgba(0,0,0,${1-Math.pow(.004,dt)})`;f.fillRect(0,0,W,H);f.globalCompositeOperation='lighter';
+if(t>=0){t+=dt;if(t>6.6&&t>next){const first=next<6.6;next=t+(t>13?R(.9,.4):R(.7,.3));
+if(first)burst(W/2,H*.3,HUE[0],520);else burst(R(.85,.15)*W,R(.5,.12)*H,HUE[R(6)|0],R(420,250),R()<.12)}}
+for(const p of sparks){const ox=p.x,oy=p.y,k=Math.exp(-1.6*dt);p.vx*=k;p.vy=p.vy*k+80*S*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.age+=dt;
+f.globalAlpha=Math.max(1-p.age/p.life,0);f.strokeStyle=p.age<.15?'#fff':p.colour;f.lineWidth=2.2*Math.max(S,.6);f.beginPath();f.moveTo(ox,oy);f.lineTo(p.x,p.y);f.stroke()}
+sparks=sparks.filter(p=>p.age<p.life);f.globalAlpha=1;
+g.globalCompositeOperation='lighter';g.drawImage(fx,0,0);g.filter='blur(8px)';g.drawImage(fx,0,0);g.filter='none';g.globalCompositeOperation='source-over';
+g.drawImage(city,0,0);g.fillStyle='#ffd796';
+if(t>=0&&t<4.4)AT.forEach((s,i)=>{if(t<s)return;let head=0;AT.forEach((a,j)=>{if(t>=a)head=j+Math.min((t-a)/.3,1)-1});const y=H*.45-(head-i)*H*.07;if(y<20)return;
+font(g,Math.min(H*.05,W*.065));const chars=[...new Intl.Segmenter().segment(WISH[i])];g.fillText(chars.slice(0,Math.ceil((t-s)/.4*chars.length)).map(c=>c.segment).join(''),W/2,y)});
+if(t>=4.4&&t<6.6){const pull=1-Math.max(0,(t-5.6))**2*.9,z=Math.max(1,1.8-(t-4.4)*.8)*pull;font(g,Math.max(15*S*z,3));
+for(const[x,y,s]of wall)g.fillText(s,W/2+x*z,H*.38+y*z-(1-pull)*H*.08)}
+if(t>12.8){const m=1-(1-Math.min((t-12.8)/2,1))**3,d=Math.max(2,3*S);g.shadowColor='#ffb040';g.shadowBlur=6;
+for(const[x,y,a,b]of targets){g.globalAlpha=R(1,.65);g.fillRect(a+(x-a)*m,b+(y-b)*m,d,d)}g.shadowBlur=0;g.globalAlpha=1}
+g.save();g.translate(0,WL*2);g.scale(1,-1);g.globalAlpha=.3;
+for(let y=WL-(H-WL);y<WL;y+=4)g.drawImage(cv,0,y,W,4,Math.sin(y*.3+now/300)*5,y,W,4);g.restore()}
+// Firebase Firestore integration
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getFirestore, collection, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCM9bUxNU0tRSgw8gChIE1hupreLwYqIB8",
+  authDomain: "happy-new-year-2027-1f022.firebaseapp.com",
+  projectId: "happy-new-year-2027-1f022",
+  storageBucket: "happy-new-year-2027-1f022.firebasestorage.app",
+  messagingSenderId: "202006626487",
+  appId: "1:202006626487:web:d354e94b9425b2c8444d32",
+  measurementId: "G-ZPJ5SCHLQE"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
+
+$('ask').onsubmit = async e => {
+  e.preventDefault();
+  const enteredName = $('n').value.trim().replace(/\\s+/g, ' ');
+  if (!enteredName) return;
+
+  const button = $('ask').querySelector('button');
+  button.disabled = true;
+  button.textContent = 'Preparing your show...';
+
+  try {
+    await addDoc(collection(db, 'new_year_visitors'), {
+      name: enteredName,
+      createdAt: serverTimestamp()
+    });
+
+    name = enteredName;
+    makeTargets();
+    sparks = [];
+    t = 0;
+    next = 0;
+    $('ask').hidden = true;
+    $('again').hidden = false;
+  } catch (error) {
+    console.error('Could not save visitor:', error);
+    alert('Could not save your name. Please check your internet connection and try again.');
+    button.disabled = false;
+    button.textContent = 'Start the show';
+  }
+};
+$('again').onclick=()=>{t=-1;sparks=[];$('ask').hidden=false;$('again').hidden=true};
+onresize=resize;resize();requestAnimationFrame(frame);
+</script></body></html>
